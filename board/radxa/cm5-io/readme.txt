@@ -21,6 +21,15 @@ Boot
 
 Insert the card into the IO board and power it on. Use a 3.3 V serial
 adapter on debug UART2 at 1500000 baud, 8N1. Log in as root with no
-password. Ethernet uses DHCP.
+password. A separate login prompt is available on HDMI (tty1); attach a
+USB keyboard to log in locally. Ethernet uses DHCP.
 
-Hardware boot testing is still required.
+Kernel console output is limited to errors and more severe messages with
+quiet (equivalent to loglevel=4 in this kernel). The full kernel log remains
+available through dmesg. To show informational messages on the consoles
+temporarily, run dmesg -n 7.
+
+Boot to the login prompt, the debug UART console, HDMI login, USB keyboard
+input, a Gigabit Ethernet full-duplex link, IPv4 connectivity and DNS
+resolution have been verified on hardware. Other interfaces still require
+testing.
